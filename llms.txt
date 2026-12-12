@@ -1,0 +1,37 @@
+# Supermarket BigCommerce Theme Documentation
+
+> Supermarket is a BigCommerce Stencil theme by PapaThemes for large catalogue stores (grocery, wholesale, multi-department), with child themes Wholesale, Sima Beauty, Sima Furniture and Sima Headphones.
+
+Official documentation by PapaThemes. Product page: https://papathemes.com/supermarket-large-store-stencil-bigcommerce-template/
+
+## Documentation
+
+- [Home](https://bc-supermarket-docs.papathemes.com/): Theme designed and developed by Papathemes
+- [Get Started](https://bc-supermarket-docs.papathemes.com/get-started/): Theme is customizable and editable via:
+- [Release Notes](https://bc-supermarket-docs.papathemes.com/changelog/)
+- [Child Themes](https://bc-supermarket-docs.papathemes.com/child-themes/)
+- [Sima Beauty Theme](https://bc-supermarket-docs.papathemes.com/child-themes/sima-beauty-theme/): You can select the sections displayed on the homepage (maximum 11 sections) in Theme Editor > Homepage > Sections.
+- [Sima Furniture Theme](https://bc-supermarket-docs.papathemes.com/child-themes/sima-furniture-theme/): You can enable this banner across all pages or on all other pages except Home Page in Theme Editor > Banners > Link after header:
+- [Sima Headphones Theme](https://bc-supermarket-docs.papathemes.com/child-themes/sima-headphones-theme/): You can select the sections displayed on the homepage (maximum 11 sections) in Theme Editor > Homepage > Sections.
+- [Wholesale Theme](https://bc-supermarket-docs.papathemes.com/child-themes/wholesale-theme/): You can select the sections displayed on the homepage (maximum 11 sections) in Theme Editor > Homepage > Sections.
+- [Customization](https://bc-supermarket-docs.papathemes.com/customization/): This page will explain all configuration available and how to edit each section appear on theme. Let's view the first homepage.
+- [Banner Sizes](https://bc-supermarket-docs.papathemes.com/customization/banner-sizes/)
+- [Brands Page](https://bc-supermarket-docs.papathemes.com/customization/brands-page/): Configure Brands Page layout to display alphabet table and grouped by letter in Theme Editor > Products > Brands pages > Layout = A-Z Table. Save & Publish.
+- [Category Page](https://bc-supermarket-docs.papathemes.com/customization/category-page/): You can enable this banner on all category pages in Theme Editor > Banners > Top banner on category page set to Show.
+- [Custom Popups](https://bc-supermarket-docs.papathemes.com/customization/custom-popups/): Our Popups extension allows to display your custom popups on any page. Popup content can be added in a banner in Marketing > Banners.
+- [Footer](https://bc-supermarket-docs.papathemes.com/customization/footer/): You can configure the newsletter block, show/hide or change colors in Theme Editor > Footer > Newsletter:
+- [Header](https://bc-supermarket-docs.papathemes.com/customization/header/): Theme supports 3 different header styles:
+- [Home Page](https://bc-supermarket-docs.papathemes.com/customization/home-page/): The home page content is divided into sections. You can show or hide any section or rearrange the sections' order in Theme Editor > Home Page > Sections.
+- [Instant Load](https://bc-supermarket-docs.papathemes.com/customization/instant-load/): Instant Load can speed up your store dramatically by predict and preload the pages user may view forward. It makes user navigation effectively instant in most cases. Let's preview this feature in this
+- [Layout](https://bc-supermarket-docs.papathemes.com/customization/layout/): Theme supports 2 different layouts across the entire site:
+- [Main Navigation](https://bc-supermarket-docs.papathemes.com/customization/main-navigation/): The main navigation automatically shows your web page links if it's visible.
+- [Product Page](https://bc-supermarket-docs.papathemes.com/customization/product-page/): To display the main product images automatically changing quality according to screen size, and especially displaying high quality images for retina displays, you can enable this feature in the Theme 
+- [Sidebar](https://bc-supermarket-docs.papathemes.com/customization/sidebar/): Banner above Facebook Like Page block:
+- [Social Proof](https://bc-supermarket-docs.papathemes.com/customization/social-proof/): From theme version 7.3.0, Supermarket ships with a suite of social-proof and marketing popups: PDP urgency widget, cart-goal progress bar, recent-sales notifications, promotional popup, and exit-inten
+- [Top Banner](https://bc-supermarket-docs.papathemes.com/customization/top-banner/): Create or edit the top banner in Marketing > Banners. Remember to choose Location = Top of Page.
+- [FAQs](https://bc-supermarket-docs.papathemes.com/faqs/): Go to Storefront > Script Manager, click Create a Script, choose:
+
+## Optional
+
+- [PapaThemes](https://papathemes.com/): BigCommerce and nopCommerce themes, apps and customization services
+- [Contact PapaThemes](https://papathemes.com/contact-us/)
