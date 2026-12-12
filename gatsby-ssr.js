@@ -3,6 +3,8 @@ import './src/gatsby-theme-docz/index.css'
 
 export const onRenderBody = ({ setHeadComponents, setPostBodyComponents }) => {
     setHeadComponents([
+        <script key="gtag-src" async src="https://www.googletagmanager.com/gtag/js?id=AW-18590867349"></script>,
+        <script key="gtag-init" dangerouslySetInnerHTML={{ __html: "window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','AW-18590867349');" }} />,
         <link key="bootstrap" rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css" />,
         <link key="materialicons" rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons" />,
     ]);
