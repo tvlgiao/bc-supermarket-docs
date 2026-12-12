@@ -4,7 +4,7 @@ import './src/gatsby-theme-docz/index.css'
 export const onRenderBody = ({ setHeadComponents, setPostBodyComponents }) => {
     setHeadComponents([
         <script key="gtag-src" async src="https://www.googletagmanager.com/gtag/js?id=AW-18590867349"></script>,
-        <script key="gtag-init" dangerouslySetInnerHTML={{ __html: "window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','AW-18590867349');" }} />,
+        <script key="gtag-init" dangerouslySetInnerHTML={{ __html: "window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{ad_storage:'granted',ad_user_data:'granted',ad_personalization:'granted',analytics_storage:'granted'});gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',region:['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH'],wait_for_update:500});gtag('js',new Date());gtag('config','AW-18590867349');" }} />,
         <link key="bootstrap" rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css" />,
         <link key="materialicons" rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons" />,
     ]);
