@@ -62,11 +62,11 @@ All features are **disabled by default**. You only need to include the keys you 
   window.supermarketThemeSettings = {
     urgency: {
       enabled: true,
-      viewCount: { min: 8, max: 42 },
-      viewRange: { min: 3, max: 15 },
-      lastOrder: { min: 2, max: 60 },
-      orderRange: { min: 5, max: 30 },
-      refresh: 20000
+      viewCount: true,
+      viewRange: [3, 25],
+      lastOrder: true,
+      orderRange: [1, 48],
+      refresh: true
     },
     cartGoal: {
       enabled: true,
@@ -81,19 +81,17 @@ All features are **disabled by default**. You only need to include the keys you 
     recentSales: {
       enabled: true,
       source: 'best-sellers',
-      timing: { delay: 8000, duration: 6000, interval: 20000, maxShows: 3 },
+      timing: { delay: 8, duration: 5, interval: 20, maxShows: 3 },
       position: 'bottom-left',
       pages: 'all',
-      excludePages: ['/cart.php', '/checkout']
+      excludePages: ['cart', 'checkout', 'order-confirmation', 'login', 'account']
     },
     promo: {
       enabled: true,
       title: 'Special Offer',
       description: 'Get 15% off your first order!',
       coupon: 'WELCOME15',
-      buttonText: 'Copy Code',
-      delay: 10000,
-      freqDays: 7
+      timing: { delay: 5, duration: 0, freqDays: 7 }
     },
     exit: {
       enabled: true,
@@ -101,10 +99,9 @@ All features are **disabled by default**. You only need to include the keys you 
       title: 'Wait! Before you go...',
       description: 'Here\'s 10% off to help you decide.',
       coupon: 'STAY10',
-      buttonText: 'Copy Code',
-      buttonUrl: '',
-      mobileDelay: 30000,
-      freqDays: 7
+      buttonText: 'Claim Discount',
+      mobileDelay: 45,
+      freqDays: 1
     }
   };
 </script>
@@ -112,18 +109,20 @@ All features are **disabled by default**. You only need to include the keys you 
 
 ### PDP Urgency Widget
 
-Shows live-like social proof on product pages: _"12 people are viewing this"_ and _"Last ordered 8 minutes ago"_. Numbers are deterministic per product + visitor using a hashed PRNG so repeat views look consistent.
+Shows live-like social proof on product pages: _"12 people are viewing this"_ and _"Last ordered 8 hours ago"_. Numbers are deterministic per product + visitor using a hashed PRNG so repeat views look consistent.
 
 ![PDP Urgency Widget](../img/socialproof-urgency.png)
 
 | Key | Type | Default | Description |
 |---|---|---|---|
 | `enabled` | boolean | `false` | Master switch |
-| `viewCount` | `{ min, max }` | `{ min: 8, max: 42 }` | Range of the viewer count |
-| `viewRange` | `{ min, max }` | `{ min: 3, max: 15 }` | How much the count drifts per refresh |
-| `lastOrder` | `{ min, max }` | `{ min: 2, max: 60 }` | Minutes since last order |
-| `orderRange` | `{ min, max }` | `{ min: 5, max: 30 }` | How much the last-order value drifts per refresh |
-| `refresh` | number (ms) | `20000` | Interval at which numbers re-roll |
+| `viewCount` | boolean | `true` | Show the viewer count line |
+| `viewRange` | `[min, max]` | `[3, 25]` | Lowest and highest viewer count |
+| `lastOrder` | boolean | `true` | Show the "Last ordered" line |
+| `orderRange` | `[min, max]` in hours | `[1, 48]` | Lowest and highest time since the last order |
+| `refresh` | boolean | `true` | Let the viewer count change slightly every 30 seconds |
+
+> **Important**: `viewRange` and `orderRange` must be arrays such as `[3, 15]`. Any other format is ignored, the default range is used, and a `[papathemes-socialproof]` warning appears in the browser console.
 
 Disable the widget:
 
@@ -201,13 +200,13 @@ A small popup in the corner of the page saying _"Someone in Chicago just bought 
 | `items[].sku` | string | — | Product SKU (OR use `productId`) |
 | `items[].location` | string | — | e.g. `"Chicago, IL"` |
 | `items[].timeAgo` | string | — | e.g. `"3 minutes ago"` |
-| `timing.delay` | number (ms) | `8000` | Delay before first popup |
-| `timing.duration` | number (ms) | `6000` | How long each popup stays visible |
-| `timing.interval` | number (ms) | `20000` | Gap between popups |
-| `timing.maxShows` | number | `3` | Max popups per session |
+| `timing.delay` | number (seconds) | `8` | Delay before first popup |
+| `timing.duration` | number (seconds) | `5` | How long each popup stays visible |
+| `timing.interval` | number (seconds) | `20` | Gap between popups |
+| `timing.maxShows` | number | `3` | Max popups per page view (`0` = no limit) |
 | `position` | string | `bottom-left` | `bottom-left` or `bottom-right` |
-| `pages` | string | `all` | `all`, `home`, `product`, `category`, or `none` |
-| `excludePages` | array of strings | `[]` | URL paths to skip (e.g. `['/cart.php', '/checkout']`) |
+| `pages` | string | `all` | `all`, `none`, or one page type: `default` (home page), `product`, `category`, `brand`, `search` |
+| `excludePages` | array of strings | `['checkout', 'order-confirmation', 'login', 'account']` | Page types to skip, not URLs. A page is skipped when its type contains one of these words. Your list replaces the default one, so include every page type you want to skip |
 
 **Example — manual product list:**
 
@@ -222,7 +221,7 @@ A small popup in the corner of the page saying _"Someone in Chicago just bought 
         { sku: 'SKU-002', location: 'Los Angeles, CA', timeAgo: '5 minutes ago' },
         { sku: 'SKU-003', location: 'Chicago, IL',     timeAgo: '12 minutes ago' }
       ],
-      timing: { delay: 5000, duration: 6000, interval: 15000, maxShows: 5 },
+      timing: { delay: 5, duration: 6, interval: 15, maxShows: 5 },
       position: 'bottom-right'
     }
   };
@@ -233,8 +232,8 @@ A small popup in the corner of the page saying _"Someone in Chicago just bought 
 
 - Verify the GraphQL Storefront API token is available — the theme emits a console warning if the token is missing.
 - Check browser ad-blockers / privacy extensions — some strip the popup container.
-- Confirm the current URL isn't in `excludePages` and that `pages` includes the current page type.
-- Clear `sessionStorage` — dismissing the popup sets a `papathemes_socialproof_recentSales_dismissed` key that suppresses it for the remainder of the session.
+- Confirm the current page type isn't in `excludePages` and that `pages` includes the current page type.
+- Clear `sessionStorage` — dismissing the popup sets a `papathemes-recentsales-dismissed` key that suppresses it for the remainder of the session.
 - Open DevTools and check for `[papathemes-socialproof]` warnings.
 
 ### Promotional Popup
@@ -246,13 +245,12 @@ A centered modal advertising a coupon or campaign with click-to-copy of the coup
 | Key | Type | Default | Description |
 |---|---|---|---|
 | `enabled` | boolean | `false` | Master switch |
-| `title` | string | `'Special Offer'` | Heading text |
-| `description` | string | `''` | Body text (plain text or basic HTML) |
-| `coupon` | string | `''` | Coupon code rendered as a click-to-copy chip |
-| `buttonText` | string | `'Copy Code'` | CTA label |
-| `buttonUrl` | string | `''` | Optional URL the button links to instead of copying |
-| `delay` | number (ms) | `10000` | Delay before popup appears |
-| `freqDays` | number | `7` | Dismissal cool-down period |
+| `title` | string | `''` | Heading text (required) |
+| `description` | string | `''` | Body text, plain text only (required) |
+| `coupon` | string | `''` | Coupon code, shown with a copy button |
+| `timing.delay` | number (seconds) | `5` | Delay before popup appears |
+| `timing.duration` | number (seconds) | `0` | Close automatically after this time (`0` = stays open until closed) |
+| `timing.freqDays` | number (days) | `7` | Days before the popup is shown again to the same visitor |
 
 **Example:**
 
@@ -264,9 +262,7 @@ A centered modal advertising a coupon or campaign with click-to-copy of the coup
       title: 'Spring Sale - 20% Off',
       description: 'Use the code below at checkout for 20% off sitewide.',
       coupon: 'SPRING20',
-      buttonText: 'Copy Code',
-      delay: 8000,
-      freqDays: 14
+      timing: { delay: 8, freqDays: 14 }
     }
   };
 </script>
@@ -276,19 +272,18 @@ A centered modal advertising a coupon or campaign with click-to-copy of the coup
 
 ![Exit-Intent Popup](../img/socialproof-exit-popup.png)
 
-Appears when the user is about to leave the page. On **desktop**, the trigger is the mouse moving out the top of the viewport. On **mobile**, since there is no mouse-leave event, the trigger is `mobileDelay` ms of user inactivity (no scroll / no tap).
+Appears when the user is about to leave the page. On **desktop**, the trigger is the mouse moving out the top of the viewport. On **mobile**, since there is no mouse-leave event, the trigger is `mobileDelay` seconds of user inactivity (no scroll / no tap).
 
 | Key | Type | Default | Description |
 |---|---|---|---|
 | `enabled` | boolean | `false` | Master switch |
-| `mode` | string | `'discount'` | `'discount'`, `'newsletter'`, or `'custom'` |
-| `title` | string | `'Wait! Before you go...'` | Heading text |
-| `description` | string | `''` | Body text |
-| `coupon` | string | `''` | Shown when `mode: 'discount'` |
-| `buttonText` | string | `'Copy Code'` | CTA label |
-| `buttonUrl` | string | `''` | URL the button links to (overrides copy behavior) |
-| `mobileDelay` | number (ms) | `30000` | Mobile inactivity threshold |
-| `freqDays` | number | `7` | Dismissal cool-down period |
+| `mode` | string | `'discount'` | Only `'discount'` is available |
+| `title` | string | `''` | Heading text (required) |
+| `description` | string | `''` | Body text, plain text only (required) |
+| `coupon` | string | `''` | Coupon code, shown with a copy button |
+| `buttonText` | string | `''` | Button label. The button is hidden when this is empty. If the cart has items, it copies the coupon and opens checkout. If the cart is empty, it closes the popup |
+| `mobileDelay` | number (seconds) | `45` | Mobile inactivity threshold |
+| `freqDays` | number (days) | `1` | Days before the popup is shown again to the same visitor |
 
 **Example:**
 
@@ -301,9 +296,9 @@ Appears when the user is about to leave the page. On **desktop**, the trigger is
       title: 'Wait! Here\'s 10% off',
       description: 'Don\'t leave empty handed — use this code at checkout.',
       coupon: 'STAY10',
-      buttonText: 'Copy Code',
-      mobileDelay: 30000,
-      freqDays: 7
+      buttonText: 'Claim Discount',
+      mobileDelay: 45,
+      freqDays: 1
     }
   };
 </script>
@@ -336,5 +331,5 @@ All features are disabled by default — no Script Manager snippet is needed if 
 - Open DevTools console and run `console.log(window.supermarketThemeSettings)` to confirm your snippet loaded and merged correctly.
 - Check the console for warnings prefixed with `[papathemes-socialproof]` — they indicate missing tokens, invalid config, or GraphQL errors.
 - Open the **Network** tab and filter for `graphql` to diagnose failed Storefront API calls (typical for `recentSales` with `source: 'best-sellers' | 'new' | 'featured'`).
-- Inspect **sessionStorage** and **localStorage** under Application in DevTools — look for `papathemes_socialproof_*` keys. Delete them to reset dismiss state while testing.
+- Inspect **sessionStorage** and **localStorage** under Application in DevTools — look for `papathemes-recentsales-dismissed`, `papathemes-promo-shown` and `papathemes-exit-shown`. Delete them to reset dismiss state while testing.
 - Confirm the bundle loaded: `window.__papathemesSocialproofActive === true` in the console. If it is `undefined`, the theme-bundle has not initialized the module (most likely a cached legacy bundle — hard-reload the page).
